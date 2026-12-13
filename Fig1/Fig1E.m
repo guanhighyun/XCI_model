@@ -31,14 +31,16 @@ x3bout = y(:,9);
 s3bout = y(:,10);
 
 % Plot figures
-figure; plot(t, x1bout, 'LineWidth',3);  hold on; plot(t, x2bout, 'LineWidth',3); plot(t, x3bout, 'LineWidth',3); title('Bound Xist'); set(gca,'fontsize',35)
+f1 = figure; plot(t, x1bout, 'LineWidth',3);  hold on; plot(t, x2bout, 'LineWidth',3); plot(t, x3bout, 'LineWidth',3); title('Bound Xist'); set(gca,'fontsize',35)
 legend('ChrX #1','ChrX #2','ChrX #3','Location','best'); xlim([0,1500]); ylim([0,100])
-
-figure, plot(t, s1bout, 'LineWidth',3),  hold on, plot(t, s2bout, 'LineWidth',3), plot(t, s3bout, 'LineWidth',3), title('Bound SPEN'), set(gca,'fontsize',35)
+set(gca,'yscale','log')
+f2 = figure; plot(t, s1bout, 'LineWidth',3),  hold on, plot(t, s2bout, 'LineWidth',3), plot(t, s3bout, 'LineWidth',3), title('Bound SPEN'), set(gca,'fontsize',35)
 xlim([0,1500]); ylim([0,25]); legend('ChrX #1','ChrX #2','ChrX #3','Location','best');
-
-figure, plot(t, actout, 'LineWidth',3), title('Activator'), set(gca,'fontsize',35)
+set(gca,'yscale','log')
+f3 = figure; plot(t, actout, 'LineWidth',3), title('Activator'), set(gca,'fontsize',35)
 xlim([0,1500]); ylim([0,5])
+set(gca,'yscale','log')
 
-figure, plot(t, sT - s1bout - s2bout - s3bout, 'LineWidth',3), title('Free SPEN'), set(gca,'fontsize',35)
-ylim([0,Inf])
+exportgraphics(f1, 'Fig1E_Xist.tif', 'Resolution', 600);
+exportgraphics(f2, 'Fig1E_SPEN.tif', 'Resolution', 600);
+exportgraphics(f3, 'Fig1E_activator.tif', 'Resolution', 600);

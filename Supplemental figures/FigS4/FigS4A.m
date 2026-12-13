@@ -17,7 +17,7 @@ sT = 1303; % Total SPEN
 N_c = 1;
 p = xci_params('figS4');
 
-[t,y] = ode45(@(tt,yy) ODE_model_promoted_binding(tt,yy,p,N_c,true),tspan,y0,options);
+[t,y] = ode45(@(tt,yy) ODE_model_promoted_binding(tt,yy,p,N_c,false),tspan,y0,options);
 actout = y(:,1);
 x1fout = y(:,2);
 x1bout = y(:,3);

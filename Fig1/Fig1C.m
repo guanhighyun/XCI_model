@@ -27,11 +27,14 @@ s1bout = y(:,4);
 figure; plot(t, x1bout, 'LineWidth',3);  title('Bound Xist'); xlim([0,3500])
 ylim([0,100]); xlim([0,1500]); set(gca,'fontsize',35)
 
+
 figure; plot(t, s1bout, 'LineWidth',3); title('Bound SPEN'); xlim([0,3500])
 ylim([0,25]); xlim([0,1500]); set(gca,'fontsize',35)
 
+
 figure; plot(t, actout, 'LineWidth',3); title('Activator'); xlim([0,3500])
 ylim([0,5]); xlim([0,1500]); set(gca,'fontsize',35)
+
 
 % figure; plot(t, sT - s1bout, 'LineWidth',3); title('Free SPEN'); xlim([0,3500])
 % ylim([0,1000]); xlim([0,1500]); set(gca,'fontsize',35)
