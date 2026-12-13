@@ -188,7 +188,7 @@ def results_of_3X(odes, SS_penalty, time_step, XbsT, sT):
     # fitness function
     fitness = ((np.abs(x1b_SS-x1b_6000s) + np.abs(x2b_SS-x2b_6000s) + np.abs(x3b_SS-x3b_6000s) 
                 + np.abs(s1b_SS-s1b_6000s) + np.abs(s2b_SS-s2b_6000s) + np.abs(s3b_SS-s3b_6000s))*SS_penalty 
-               + np.abs(XbsT/(1+x2b_SS-x1b_SS)) + 0.1*np.abs(sT - s1b_SS - s2b_SS - s3b_SS)) # penalize on free SPEN
+               + XbsT/(1+np.abs(x2b_SS-x1b_SS)) + 0.1*np.abs(sT - s1b_SS - s2b_SS - s3b_SS)) # penalize on free SPEN
                                                                                             # because we want SPEN to be depleted
     return fitness
 
@@ -212,7 +212,7 @@ def results_of_2X(odes, SS_penalty, time_step, XbsT, sT):
     s2b_SS = SS[6] # bound SPEN on X2 at the final time point
 
     fitness = ((np.abs(x1b_SS-x1b_6000s) + np.abs(x2b_SS-x2b_6000s) + np.abs(s1b_SS-s1b_6000s) + np.abs(s2b_SS-s2b_6000s))*SS_penalty
-               + np.abs(XbsT/(1+x2b_SS-x1b_SS)) + 0.1*np.abs(s1b_SS + s2b_SS))
+               + XbsT/(1+np.abs(x2b_SS-x1b_SS)) + 0.1*np.abs(s1b_SS + s2b_SS))
     return fitness
 
 # Calculate fitness function for XY case
